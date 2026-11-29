@@ -36,15 +36,15 @@ while True:
         model=MODEL, instructions=instructions, input=conversation_history
     )
 
-    assitant_response = response.output_text
+    assistant_response = response.output_text
 
-    conversation_history.append({"role": "assistance", "content": assitant_response})
+    conversation_history.append({"role": "assistant", "content": assistant_response})
 
     if response.usage:
         total_input_tokens += response.usage.input_tokens
         total_output_tokens += response.usage.output_tokens
 
-    print(f"/n Atlas :{assitant_response}")
+    print(f"/n Atlas :{assistant_response}")
 
     print(
         f"Cumulative usage: "
